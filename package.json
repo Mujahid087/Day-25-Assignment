@@ -1,0 +1,40 @@
+{
+  "name": "skillsphere-api",
+  "version": "1.0.0",
+  "description": "SkillSphere API - Testing and Deployment Assignment",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node ./node_modules/nyc/bin/nyc.js node ./node_modules/mocha/bin/mocha.js \"test/**/*.test.js\" --exit",
+    "test:unit": "node ./node_modules/nyc/bin/nyc.js --silent node ./node_modules/mocha/bin/mocha.js \"test/unit/**/*.test.js\" --exit",
+    "test:integration": "node ./node_modules/nyc/bin/nyc.js --silent node ./node_modules/mocha/bin/mocha.js \"test/integration/**/*.test.js\" --exit",
+    "coverage": "node ./node_modules/nyc/bin/nyc.js report --reporter=text --reporter=lcov",
+    "ci:test": "node ./node_modules/nyc/bin/nyc.js --check-coverage --lines 100 --functions 100 --branches 100 --statements 100 node ./node_modules/mocha/bin/mocha.js \"test/**/*.test.js\" --exit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "express",
+    "mocha",
+    "chai",
+    "supertest",
+    "render",
+    "heroku"
+  ],
+  "author": "SkillSphere",
+  "license": "ISC",
+  "dependencies": {
+    "compression": "^1.7.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^10.8.2",
+    "nodemon": "^3.1.10",
+    "nyc": "^15.1.0",
+    "supertest": "^7.1.1"
+  }
+}
